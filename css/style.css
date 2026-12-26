@@ -1,0 +1,158 @@
+/* ==========================================================
+   Aureus Motorworks - style.css (v3)
+   Tema: dark charcoal + aksen gold, di atas Bootstrap 5
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #0E0C09;
+  --panel: #17140F;
+  --panel-2: #1E1A13;
+  --gold: #D4AF37;
+  --gold-dim: #9C7F28;
+  --gold-soft: #E8CD7A;
+  --ink: #F8F5EC;
+  --muted: #C4BEAD;
+  --line: #332C1E;
+  --wa: #25D366;
+  --wa-dim: #1CAE54;
+}
+
+html, body { background-color: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+::selection { background: var(--gold); color: #0E0C09; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--gold-soft); }
+.disp { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+.text-gold { color: var(--gold) !important; }
+.bg-panel { background-color: var(--panel) !important; }
+.bg-panel-2 { background-color: var(--panel-2) !important; }
+.border-line { border-color: var(--line) !important; }
+img { object-fit: cover; }
+
+.navbar-aureus { background: rgba(14, 12, 9, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.navbar-aureus .navbar-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--ink); }
+.navbar-aureus .navbar-brand span { color: var(--gold); }
+.navbar-aureus .nav-link { color: var(--muted); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.6rem 1rem !important; }
+.navbar-aureus .nav-link.active, .navbar-aureus .nav-link:hover { color: var(--gold); }
+.navbar-aureus .nav-link.active { border-bottom: 2px solid var(--gold); }
+.navbar-toggler-custom { background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; }
+
+.btn-gold { background-color: var(--gold); border-color: var(--gold); color: #0E0C09; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.7rem 1.6rem; transition: all .25s; }
+.btn-gold:hover { background-color: var(--gold-soft); border-color: var(--gold-soft); color: #0E0C09; }
+.btn-outline-aureus { border: 1.5px solid var(--line); color: var(--ink); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.7rem 1.6rem; transition: all .25s; background: transparent; }
+.btn-outline-aureus:hover { border-color: var(--gold); color: var(--gold); }
+.btn-whatsapp { background-color: var(--wa); border-color: var(--wa); color: #fff; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.7rem 1.6rem; transition: all .25s; display: inline-flex; align-items: center; gap: 0.6rem; }
+.btn-whatsapp:hover { background-color: var(--wa-dim); border-color: var(--wa-dim); color: #fff; }
+
+.offcanvas-aureus { background: var(--panel); border-left: 1px solid var(--line); width: 300px; color: var(--ink); }
+.offcanvas-aureus .nav-link { color: var(--muted); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.9rem 0; border-bottom: 1px solid var(--line); display: block; }
+.offcanvas-aureus .nav-link.active, .offcanvas-aureus .nav-link:hover { color: var(--gold); }
+
+.hero { position: relative; min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14,12,9,0.97) 10%, rgba(14,12,9,0.65) 55%, rgba(14,12,9,0.35) 100%); }
+.hero-content { position: relative; z-index: 2; padding-bottom: 5rem; }
+.hero-tag { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+.hero-tag::before { content: ''; display: inline-block; width: 26px; height: 2px; background: var(--gold); margin-right: 10px; vertical-align: middle; }
+.hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.6rem, 8vw, 6rem); line-height: 0.95; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); }
+
+.hero-sm { position: relative; min-height: 46vh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-sm .hero-bg::after { background: linear-gradient(0deg, rgba(14,12,9,0.97) 15%, rgba(14,12,9,0.6) 70%, rgba(14,12,9,0.35) 100%); }
+.hero-sm .hero-content { padding-bottom: 3.5rem; }
+
+.stats-strip { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat-item { padding: 2.2rem 1.5rem; border-right: 1px solid var(--line); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--gold); }
+.stat-label { font-size: 0.78rem; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+
+.section-tag { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.05; text-transform: uppercase; color: var(--ink); }
+
+.feature-card { background: var(--bg); border: 1px solid var(--line); padding: 2.2rem; height: 100%; transition: background .3s; }
+.feature-card:hover { background: var(--panel); }
+.feature-card .fc-num { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-size: 0.8rem; }
+.feature-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; text-transform: uppercase; color: var(--ink); margin-top: 0.5rem; }
+.feature-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 0; }
+
+.car-card { background: var(--bg); border: 1px solid var(--line); overflow: hidden; transition: all .3s; height: 100%; display: block; }
+.car-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+.car-media { aspect-ratio: 4/3; position: relative; overflow: hidden; background: var(--panel-2); }
+.car-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.car-card:hover .car-media img { transform: scale(1.06); }
+.car-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-weight: 700; font-size: 0.7rem; padding: 0.3rem 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 3px; }
+.badge-new { background: var(--gold); color: #0E0C09; }
+.badge-cert { background: #3a352a; color: var(--ink); }
+.car-body { padding: 1.4rem; }
+.car-body .c-cat { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.car-body h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; text-transform: uppercase; margin-bottom: 0.8rem; color: var(--ink); }
+.car-quickspecs { display: flex; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.car-quickspecs div { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+.car-quickspecs strong { display: block; font-family: 'JetBrains Mono', monospace; color: var(--ink); font-size: 0.92rem; font-weight: 500; }
+.car-price { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 1.4rem; letter-spacing: 0.5px; }
+
+.filter-tab { padding: 0.55rem 1.2rem; border: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); cursor: pointer; transition: all .25s; background: transparent; border-radius: 4px; }
+.filter-tab.active, .filter-tab:hover { background: var(--gold); border-color: var(--gold); color: #0E0C09; }
+
+.breadcrumb-onyx { font-size: 0.85rem; color: var(--muted); }
+.breadcrumb-onyx a:hover { color: var(--gold); }
+
+.status-pill { display: inline-block; font-weight: 700; font-size: 0.75rem; padding: 0.4rem 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 3px; }
+.status-pill.badge-new { background: var(--gold); color: #0E0C09; }
+.status-pill.badge-cert { background: #3a352a; color: var(--ink); }
+
+.detail-gallery-main { aspect-ratio: 16/10; overflow: hidden; background: var(--panel-2); border: 1px solid var(--line); }
+.detail-gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.detail-thumb { aspect-ratio: 4/3; overflow: hidden; border: 1px solid var(--line); cursor: pointer; opacity: 0.6; transition: opacity .25s, border-color .25s; }
+.detail-thumb.active, .detail-thumb:hover { opacity: 1; border-color: var(--gold); }
+.detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.spec-row { display: flex; justify-content: space-between; padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
+.spec-row span:first-child { color: var(--muted); }
+.spec-row span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+
+.highlight-list { padding-left: 0; }
+.highlight-list li { list-style: none; padding: 0.5rem 0; border-bottom: 1px dashed var(--line); font-size: 0.94rem; color: var(--ink); }
+.highlight-list li::before { content: '- '; color: var(--gold); }
+
+.story-block p { color: var(--muted); font-size: 1rem; line-height: 1.9; }
+.value-card { background: var(--bg); border: 1px solid var(--line); padding: 2rem; height: 100%; }
+.value-card .v-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--gold); line-height: 1; }
+.value-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; text-transform: uppercase; color: var(--ink); margin: 0.6rem 0; }
+.value-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+
+.info-card { background: var(--panel); border: 1px solid var(--line); padding: 1.4rem 1.6rem; height: 100%; }
+.info-card .ic-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin-bottom: 0.4rem; }
+.info-card .ic-value { color: var(--ink); font-size: 1rem; line-height: 1.6; }
+
+.cta-band { background: var(--panel); border: 1px solid var(--line); padding: 3.5rem 2rem; text-align: center; }
+.cta-band .section-title { margin-bottom: 1rem; }
+.cta-band p { color: var(--muted); max-width: 480px; margin: 0 auto 2rem; }
+
+.fab-stack { position: fixed; right: 20px; bottom: 20px; z-index: 1040; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.fab { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 8px 24px rgba(0,0,0,0.45); transition: transform .25s, opacity .25s, visibility .25s; cursor: pointer; }
+.fab:hover { transform: translateY(-3px) scale(1.05); }
+.fab-wa { background: var(--wa); color: #fff; }
+.fab-top { background: var(--gold); color: #0E0C09; opacity: 0; visibility: hidden; transform: translateY(10px); }
+.fab-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+@media (max-width: 575.98px) {
+  .fab-stack { right: 14px; bottom: 14px; }
+  .fab { width: 48px; height: 48px; }
+}
+
+footer.site-footer { border-top: 1px solid var(--line); background: var(--bg); }
+.f-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: 1px; color: var(--ink); }
+.f-brand span { color: var(--gold); }
+footer.site-footer p, footer.site-footer li { color: var(--muted); font-size: 0.9rem; }
+footer.site-footer h4 { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); font-weight: 700; }
+footer.site-footer ul { list-style: none; padding-left: 0; }
+.footer-bottom { border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+@media (max-width: 767.98px) {
+  .hero { min-height: 78vh; }
+  .hero-sm { min-height: 38vh; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--line); }
+}

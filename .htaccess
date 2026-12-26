@@ -1,0 +1,40 @@
+# ============================================================
+# .htaccess — Clean URL (akses halaman tanpa ekstensi .html)
+# Upload file ini ke folder ROOT hosting Anda (sejajar dengan
+# index.html, gallery.html, about.html, dst).
+#
+# Berlaku untuk hosting berbasis Apache (cPanel) — cocok untuk
+# DomaiNesia, Rumahweb, IDCloudHost, dan sejenisnya.
+# ============================================================
+
+RewriteEngine On
+
+# 1) Kalau ada yang mengakses /gallery.html secara langsung,
+#    redirect permanen (301) ke /gallery — supaya URL tidak dobel
+#    (penting untuk SEO: menghindari duplicate content)
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# 2) Kalau yang diakses adalah /gallery (tanpa ekstensi),
+#    server tetap mengambil isi dari gallery.html di balik layar
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# ============================================================
+# Opsional tapi direkomendasikan:
+# ============================================================
+
+# ============================================================
+# Opsional — HANYA aktifkan saat sudah di hosting PRODUKSI
+# dengan sertifikat SSL terpasang. JANGAN aktifkan di local
+# XAMPP karena localhost tidak punya SSL, request https://
+# akan gagal total dan bikin semua CSS/JS tidak termuat.
+#
+# Cara aktifkan: hapus tanda # di 2 baris di bawah ini.
+# ============================================================
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Custom halaman 404 (buat file 404.html kalau ingin dipakai)
+# ErrorDocument 404 /404.html
